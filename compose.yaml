@@ -21,7 +21,7 @@ services:
       - "127.0.0.1:8765:8765"
     volumes:
       - ./ws:/workspaces/ws_slam
-      - ./datasets:/data:ro
+      - ./datasets:/data
       - slam_build:/workspaces/ws_slam/build
       - slam_install:/workspaces/ws_slam/install
       - slam_log:/workspaces/ws_slam/log

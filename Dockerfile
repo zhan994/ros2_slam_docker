@@ -32,15 +32,20 @@ RUN apt-get update \
         clangd \
         clang-format \
         ccache \
+        tree \
+        ripgrep \
         pkg-config \
         python3-colcon-common-extensions \
         python3-vcstool \
         python3-rosdep \
         python3-numpy \
         python3-opencv \
+        python3-matplotlib \
         libeigen3-dev \
         libpcl-dev \
         libceres-dev \
+        libg2o-dev \
+        libgtsam-dev \
         libopencv-dev \
         libomp-dev \
         libtbb-dev \
@@ -51,8 +56,14 @@ RUN apt-get update \
         ros-jazzy-pcl-conversions \
         ros-jazzy-rosbag2 \
         ros-jazzy-rosbag2-storage-mcap \
-        ros-jazzy-foxglove-bridge \
         ros-jazzy-demo-nodes-cpp \
+        ros-jazzy-nav-msgs \
+    && rm -rf /var/lib/apt/lists/*
+
+# Foxglove Bridge
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        ros-jazzy-foxglove-bridge \
     && rm -rf /var/lib/apt/lists/*
 
 RUN printf '%s\n' \
